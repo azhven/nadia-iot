@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "author": "Kelompok 11 - NADIA",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_prox",
+      "top": -49.3,
+      "left": -211.4,
+      "attrs": { "label": "T_proksimal (30-38C)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_dist",
+      "top": -126.1,
+      "left": 28.6,
+      "attrs": { "label": "T_distal (26-38C)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_start",
+      "top": 102.2,
+      "left": -144,
+      "attrs": { "color": "green", "label": "BTN1: START", "bounce": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mode",
+      "top": 54.2,
+      "left": 172.8,
+      "attrs": { "color": "blue", "label": "BTN2: MODE", "bounce": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_offline",
+      "top": 236.6,
+      "left": -144,
+      "attrs": { "color": "yellow", "label": "BTN3: OFFLINE", "bounce": "1" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 156.74,
+      "left": 269.03,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot_prox:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot_prox:GND", "esp:GND.1", "black", [ "v201.6", "h187.48" ] ],
+    [ "pot_prox:SIG", "esp:1", "orange", [ "h226.2", "v119.28" ] ],
+    [ "pot_dist:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot_dist:GND", "esp:GND.1", "black", [ "h-278.4", "v288", "h225.88" ] ],
+    [ "pot_dist:SIG", "esp:2", "gold", [ "h57.2", "v124.8", "h-33.37" ] ],
+    [ "btn_start:1.l", "esp:4", "green", [ "v-57.6", "h149.08" ] ],
+    [ "btn_start:2.l", "esp:GND.2", "black", [ "v29", "h76.8", "v-172.8", "h158.63" ] ],
+    [ "btn_mode:1.l", "esp:5", "blue", [ "v48", "h-167.72" ] ],
+    [ "btn_mode:2.l", "esp:GND.2", "black", [ "v-57.4", "h-81.37" ] ],
+    [ "btn_offline:1.l", "esp:6", "yellow", [ "h96", "v-115.02" ] ],
+    [ "btn_offline:2.l", "esp:GND.2", "black", [ "v38.6", "h288", "v-278.22" ] ],
+    [ "oled:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "oled:GND", "esp:GND.3", "black", [ "h-96", "v57.78" ] ],
+    [ "oled:SDA", "esp:8", "cyan", [ "v0" ] ],
+    [ "oled:SCL", "esp:9", "purple", [ "v-19.2", "h-321.02" ] ]
+  ],
+  "dependencies": {}
+}
